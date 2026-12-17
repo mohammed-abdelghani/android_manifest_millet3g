@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# Security Policy — android_manifest_milletwifi
+# Security Policy — android_manifest_millet3g
 
 <a id="english"></a>
 ## English

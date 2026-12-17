@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# Manifest structure — android_manifest_milletwifi
+# Manifest structure — android_manifest_millet3g
 
 <a id="english"></a>
 ## English
@@ -34,11 +34,11 @@ The last block of `default.xml` pulls the device set:
 | `device/samsung/qcom-common` | `LineageOS/android_device_samsung_qcom-common` | LineageOS GitHub |
 | `hardware/samsung` | `LineageOS/android_hardware_samsung` | LineageOS GitHub |
 | `hardware/sony/timekeep` | `LineageOS/android_hardware_sony_timekeep` | LineageOS GitHub (IR/bluetooth protocol library used by the device trees) |
-| `device/samsung/milletwifi` | `mohammed-abdelghani/android_device_samsung_milletwifi` | this project's fork |
-| `device/samsung/milletwifi-common` | `mohammed-abdelghani/android_device_samsung_milletwifi-common` | this project's fork |
-| `kernel` | `mohammed-abdelghani/android_kernel_samsung_milletwifi` | this project's fork |
-| `vendor/samsung/milletwifi` | `mohammed-abdelghani/android_vendor_samsung_milletwifi` | this project's fork |
-| `vendor/samsung/milletwifi-common` | `mohammed-abdelghani/android_vendor_samsung_milletwifi-common` | this project's fork |
+| `device/samsung/millet3g` | `mohammed-abdelghani/android_device_samsung_millet3g` | this project's fork |
+| `device/samsung/millet3g-common` | `mohammed-abdelghani/android_device_samsung_millet3g-common` | this project's fork |
+| `kernel` | `mohammed-abdelghani/android_kernel_samsung_millet3g` | this project's fork |
+| `vendor/samsung/millet3g` | `mohammed-abdelghani/android_vendor_samsung_millet3g` | this project's fork |
+| `vendor/samsung/millet3g-common` | `mohammed-abdelghani/android_vendor_samsung_millet3g-common` | this project's fork |
 
 ## Sync behavior
 
@@ -75,7 +75,7 @@ Both XML files were parsed successfully with Python's `xml.dom.minidom`. Project
 
 يمزج `default.xml` مشاريع AOSP (`remote="aosp"`) ومرآة LineageOS على GitHub (`name="LineageOS/..."` أو `device/lineage/...`) ومجموعات Qualcomm CAF (`groups="qcom*"`، بمراجعات مثل `lineage-18.1-caf-msm8953`). ويضيف `snippets/lineage.xml` تطبيقات LineageOS وعتاد CAF والبنية التحتية (`lineage/*` على `revision="main"`) والأدوات.
 
-## قسم milletwifi
+## قسم millet3g
 
 يسحب آخر كتلة في `default.xml` مجموعة الأجهزة:
 
@@ -85,11 +85,11 @@ Both XML files were parsed successfully with Python's `xml.dom.minidom`. Project
 | `device/samsung/qcom-common` | `LineageOS/android_device_samsung_qcom-common` | LineageOS GitHub |
 | `hardware/samsung` | `LineageOS/android_hardware_samsung` | LineageOS GitHub |
 | `hardware/sony/timekeep` | `LineageOS/android_hardware_sony_timekeep` | LineageOS GitHub (‏مكتبة بروتوكول IR/بلوتوث يستخدمها أشجار الأجهزة) |
-| `device/samsung/milletwifi` | `mohammed-abdelghani/android_device_samsung_milletwifi` | فرع هذا المشروع |
-| `device/samsung/milletwifi-common` | `mohammed-abdelghani/android_device_samsung_milletwifi-common` | فرع هذا المشروع |
-| `kernel` | `mohammed-abdelghani/android_kernel_samsung_milletwifi` | فرع هذا المشروع |
-| `vendor/samsung/milletwifi` | `mohammed-abdelghani/android_vendor_samsung_milletwifi` | فرع هذا المشروع |
-| `vendor/samsung/milletwifi-common` | `mohammed-abdelghani/android_vendor_samsung_milletwifi-common` | فرع هذا المشروع |
+| `device/samsung/millet3g` | `mohammed-abdelghani/android_device_samsung_millet3g` | فرع هذا المشروع |
+| `device/samsung/millet3g-common` | `mohammed-abdelghani/android_device_samsung_millet3g-common` | فرع هذا المشروع |
+| `kernel` | `mohammed-abdelghani/android_kernel_samsung_millet3g` | فرع هذا المشروع |
+| `vendor/samsung/millet3g` | `mohammed-abdelghani/android_vendor_samsung_millet3g` | فرع هذا المشروع |
+| `vendor/samsung/millet3g-common` | `mohammed-abdelghani/android_vendor_samsung_millet3g-common` | فرع هذا المشروع |
 
 ## سلوك المزامنة
 

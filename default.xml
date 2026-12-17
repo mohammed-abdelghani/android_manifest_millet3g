@@ -779,14 +779,14 @@
 
   <repo-hooks in-project="platform/tools/repohooks" enabled-list="pre-upload" />
 
-  <!-- milletwifi (Samsung Galaxy Tab 4 8.0) device trees -->
+  <!-- millet3g (Samsung Galaxy Tab 4 8.0) device trees -->
   <project path="device/samsung/msm8226-common" name="LineageOS/android_device_samsung_msm8226-common" />
   <project path="device/samsung/qcom-common" name="LineageOS/android_device_samsung_qcom-common" />
   <project path="hardware/samsung" name="LineageOS/android_hardware_samsung" />
   <project path="hardware/sony/timekeep" name="LineageOS/android_hardware_sony_timekeep" />
-  <project path="device/samsung/milletwifi" name="mohammed-abdelghani/android_device_samsung_milletwifi" />
-  <project path="device/samsung/milletwifi-common" name="mohammed-abdelghani/android_device_samsung_milletwifi-common" />
-  <project path="kernel" name="mohammed-abdelghani/android_kernel_samsung_milletwifi" />
-  <project path="vendor/samsung/milletwifi" name="mohammed-abdelghani/android_vendor_samsung_milletwifi" />
-  <project path="vendor/samsung/milletwifi-common" name="mohammed-abdelghani/android_vendor_samsung_milletwifi-common" />
+  <project path="device/samsung/millet3g" name="mohammed-abdelghani/android_device_samsung_millet3g" />
+  <project path="device/samsung/millet3g-common" name="mohammed-abdelghani/android_device_samsung_millet3g-common" />
+  <project path="kernel" name="mohammed-abdelghani/android_kernel_samsung_millet3g" />
+  <project path="vendor/samsung/millet3g" name="mohammed-abdelghani/android_vendor_samsung_millet3g" />
+  <project path="vendor/samsung/millet3g-common" name="mohammed-abdelghani/android_vendor_samsung_millet3g-common" />
 </manifest>

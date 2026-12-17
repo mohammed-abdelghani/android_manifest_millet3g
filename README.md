@@ -1,11 +1,11 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# android_manifest_milletwifi
+# android_manifest_millet3g
 
 <a id="english"></a>
 ## English
 
-Repo manifest for building LineageOS 18.1 on the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi).
+Repo manifest for building LineageOS 18.1 on the Samsung Galaxy Tab 4 8.0 3G (millet3g).
 
 [العربية](#arabic)
 
@@ -13,13 +13,13 @@ Repo manifest for building LineageOS 18.1 on the Samsung Galaxy Tab 4 8.0 Wi-Fi 
 
 ## Overview
 
-This repository contains the `repo`-tool manifest that describes the full LineageOS 18.1 (Android 11) source tree for `milletwifi`. `default.xml` lists the upstream AOSP/LineageOS projects and ends with a milletwifi section that pulls the Samsung device trees, the milletwifi kernel, and the vendor repositories from `github.com/mohammed-abdelghani`. `snippets/lineage.xml` adds the LineageOS-specific projects (CAF hardware groups, LineageOS apps, infrastructure, and tools).
+This repository contains the `repo`-tool manifest that describes the full LineageOS 18.1 (Android 11) source tree for `millet3g`. `default.xml` lists the upstream AOSP/LineageOS projects and ends with a millet3g section that pulls the Samsung device trees, the millet3g kernel, and the vendor repositories from `github.com/mohammed-abdelghani`. `snippets/lineage.xml` adds the LineageOS-specific projects (CAF hardware groups, LineageOS apps, infrastructure, and tools).
 
 The default revision is `refs/heads/lineage-18.1` on the `github` remote.
 
 ## Status and verification scope
 
-- Verified in this repository: both XML files parse cleanly (`python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse(...)'`), project counts, remotes, and the milletwifi project list.
+- Verified in this repository: both XML files parse cleanly (`python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse(...)'`), project counts, remotes, and the millet3g project list.
 - Not verified: `repo init`/`repo sync` (the `repo` tool is not installed on the documentation machine) and any build. No hardware was attached.
 
 ## Features
@@ -36,34 +36,34 @@ See [docs/01-architecture.md](docs/01-architecture.md) for the manifest structur
 ```mermaid
 flowchart LR
     RI["repo init -u this manifest -b lineage-18.1"] --> ST["synced source tree<br/>(735+145 projects)"]
-    ST --> LG["breakfast lineage_milletwifi"]
-    LG --> D["device/samsung/milletwifi*"]
-    LG --> K["kernel/milletwifi"]
-    LG --> V["vendor/samsung/milletwifi*"]
+    ST --> LG["breakfast lineage_millet3g"]
+    LG --> D["device/samsung/millet3g*"]
+    LG --> K["kernel/millet3g"]
+    LG --> V["vendor/samsung/millet3g*"]
 ```
 
 ## Devices
 
 | Device (codename / model) | SoC | Architecture | DTS file (kernel repo) | defconfig (kernel repo) | UART / console | Storage | Build verified | Runtime verified | Hardware status |
 | ------------------------- | --- | ------------ | ---------------------- | ----------------------- | -------------- | ------- | -------------- | ---------------- | --------------- |
-| milletwifi / SM-T330 (Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` | `arch/arm/configs/lineage_milletwifi_defconfig` | Not documented | eMMC | No — sync not run | No | Not tested |
+| millet3g / SM-T330 (Tab 4 8.0 3G) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r00.dts` | `arch/arm/configs/lineage_millet3g_defconfig` | Not documented | eMMC | No — sync not run | No | Not tested |
 
 ## Getting started
 
 Requires the `repo` tool and `git`:
 
 ```bash
-repo init -u https://github.com/mohammed-abdelghani/android_manifest_milletwifi.git -b lineage-18.1
+repo init -u https://github.com/mohammed-abdelghani/android_manifest_millet3g.git -b lineage-18.1
 repo sync -j$(nproc)
 ```
 
-These commands were not executed in this environment (`repo` is not installed). After syncing, extract vendor blobs with `device/samsung/milletwifi/extract-files.sh` and build the `lineage_milletwifi` target per the [Android source build documentation](https://source.android.com/docs/setup/build/building).
+These commands were not executed in this environment (`repo` is not installed). After syncing, extract vendor blobs with `device/samsung/millet3g/extract-files.sh` and build the `lineage_millet3g` target per the [Android source build documentation](https://source.android.com/docs/setup/build/building).
 
 ## Repository layout
 
 ```
-android_manifest_milletwifi/
-├── default.xml          # main manifest: AOSP/LineageOS projects + milletwifi section
+android_manifest_millet3g/
+├── default.xml          # main manifest: AOSP/LineageOS projects + millet3g section
 ├── snippets/
 │   └── lineage.xml      # LineageOS additions: CAF, apps, infra, tools
 ├── docs/                # project documentation
@@ -72,12 +72,12 @@ android_manifest_milletwifi/
 
 ## Customizing the manifest
 
-Add or pin projects in `default.xml`; keep the milletwifi section at the end. Use `groups=` attributes to control which projects sync for which build variant; `repo sync` honors them via `-g` flags or the default group set.
+Add or pin projects in `default.xml`; keep the millet3g section at the end. Use `groups=` attributes to control which projects sync for which build variant; `repo sync` honors them via `-g` flags or the default group set.
 
 ## Known limitations
 
 - `repo sync` was not executed; the full tree set is large and requires substantial disk space.
-- The `private` remote uses SSH (`ssh://git@github.com`); the milletwifi repositories are public on GitHub so HTTPS fetch works without keys.
+- The `private` remote uses SSH (`ssh://git@github.com`); the millet3g repositories are public on GitHub so HTTPS fetch works without keys.
 - Some pinned CAF revisions (`lineage-18.1-caf-*`) may age; sync failures on those projects should be reported upstream to LineageOS.
 
 ## Safety and disclaimer
@@ -88,13 +88,13 @@ Add or pin projects in `default.xml`; keep the milletwifi section at the end. Us
 
 | Document | Description |
 | -------- | ----------- |
-| [docs/01-architecture.md](docs/01-architecture.md) | Manifest structure: remotes, revisions, groups, and the milletwifi project set |
+| [docs/01-architecture.md](docs/01-architecture.md) | Manifest structure: remotes, revisions, groups, and the millet3g project set |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute changes and submit patches |
 | [SECURITY.md](SECURITY.md) | How to report security issues |
 
 ## Contributing and security reporting
 
-Contributions are submitted as pull requests to the GitHub repository (`github.com/mohammed-abdelghani/android_manifest_milletwifi`). See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+Contributions are submitted as pull requests to the GitHub repository (`github.com/mohammed-abdelghani/android_manifest_millet3g`). See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## License
 
@@ -102,7 +102,7 @@ The manifest XML files carry no license headers; this documentation is provided 
 
 ## Credits
 
-LineageOS for the base manifest structure; the milletwifi device repositories for the device-specific projects.
+LineageOS for the base manifest structure; the millet3g device repositories for the device-specific projects.
 
 ---
 
@@ -112,26 +112,26 @@ LineageOS for the base manifest structure; the milletwifi device repositories fo
 
 ## العربية
 
-ملف manifest لأداة `repo` لبناء LineageOS 18.1 على Samsung Galaxy Tab 4 8.0 Wi-Fi (‏milletwifi‏).
+ملف manifest لأداة `repo` لبناء LineageOS 18.1 على Samsung Galaxy Tab 4 8.0 3G (‏millet3g‏).
 
 [English](#english)
 
 ## نظرة عامة
 
-يحتوي هذا المستودع على ملف manifest لأداة `repo` الذي يصف شجرة مصدر LineageOS 18.1 (أندرويد 11) الكاملة لـ `milletwifi`. يسرد `default.xml` مشاريع AOSP/LineageOS المنبعية وينتهي بقسم milletwifi يسحب أشجار أجهزة Samsung ومستودع نواة milletwifi ومستودعات المورد من `github.com/mohammed-abdelghani`. ويضيف `snippets/lineage.xml` مشاريع LineageOS الخاصة (‏مجموعات عتاد CAF، وتطبيقات LineageOS، والبنية التحتية، والأدوات).
+يحتوي هذا المستودع على ملف manifest لأداة `repo` الذي يصف شجرة مصدر LineageOS 18.1 (أندرويد 11) الكاملة لـ `millet3g`. يسرد `default.xml` مشاريع AOSP/LineageOS المنبعية وينتهي بقسم millet3g يسحب أشجار أجهزة Samsung ومستودع نواة millet3g ومستودعات المورد من `github.com/mohammed-abdelghani`. ويضيف `snippets/lineage.xml` مشاريع LineageOS الخاصة (‏مجموعات عتاد CAF، وتطبيقات LineageOS، والبنية التحتية، والأدوات).
 
 المراجعة الافتراضية هي `refs/heads/lineage-18.1` على الجهاز البعيد `github`.
 
 ## حالة المشروع ونطاق التحقق
 
-- تم التحقق في هذا المستودع: أن ملفي XML يُحلَّلان بنجاح (`python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse(...)'`)، وأعداد المشاريع، والأجهزة البعيدة، وقائمة مشاريع milletwifi.
+- تم التحقق في هذا المستودع: أن ملفي XML يُحلَّلان بنجاح (`python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse(...)'`)، وأعداد المشاريع، والأجهزة البعيدة، وقائمة مشاريع millet3g.
 - لم يتم التحقق من: `repo init`/`repo sync` (‏أداة `repo` غير مثبتة على جهاز التوثيق) وأي بناء. لم يُوصَل عتاد.
 
 ## المزايا
 
 - manifest بفرع واحد مثبّت على LineageOS 18.1 (`lineage-18.1`).
 - جهاز AOSP البعيد مثبّت على `android-11.0.0_r46`.
-- مجموعة أجهزة milletwifi: أشجار الأجهزة والنواة ومستودعات المورد.
+- مجموعة أجهزة millet3g: أشجار الأجهزة والنواة ومستودعات المورد.
 - جزء LineageOS يغطي عتاد Qualcomm CAF وتطبيقات LineageOS ومجموعات البنية التحتية/الأدوات.
 
 راجع [docs/01-architecture.md](docs/01-architecture.md) لهيكل الـ manifest.
@@ -141,14 +141,14 @@ LineageOS for the base manifest structure; the milletwifi device repositories fo
 ```
 +---------------------+        +--------------------------+        +----------------------+
 | repo init -u <this> | -----> | synced source tree       | -----> | breakfast            |
-|   -b lineage-18.1   |        | (735+145 projects)       |        | lineage_milletwifi    |
+|   -b lineage-18.1   |        | (735+145 projects)       |        | lineage_millet3g    |
 +---------------------+        +--------------------------+        +----------+-----------+
                                                                             |
                                               +-----------------------------+-----------------------------+
                                               |                             |                             |
                                      +--------v---------+          +--------v---------+          +--------v---------+
                                      | device/samsung/  |          | kernel/          |          | vendor/samsung/  |
-                                     | milletwifi*      |          | milletwifi       |          | milletwifi*     |
+                                     | millet3g*      |          | millet3g       |          | millet3g*     |
                                      +------------------+          +------------------+          +------------------+
 ```
 
@@ -156,24 +156,24 @@ LineageOS for the base manifest structure; the milletwifi device repositories fo
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS (مستودع النواة) | defconfig (مستودع النواة) | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ----------------------------- | ------ | --------- | ---------------------- | ------------------------ | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| milletwifi / SM-T330 (‏Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` | `arch/arm/configs/lineage_milletwifi_defconfig` | غير موثّق | eMMC | لا — المزامنة لم تُنفَّذ | لا | لم يُختبر |
+| millet3g / SM-T330 (‏Tab 4 8.0 3G) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r00.dts` | `arch/arm/configs/lineage_millet3g_defconfig` | غير موثّق | eMMC | لا — المزامنة لم تُنفَّذ | لا | لم يُختبر |
 
 ## البدء السريع
 
 يتطلب الأمر أداة `repo` و`git`:
 
 ```bash
-repo init -u https://github.com/mohammed-abdelghani/android_manifest_milletwifi.git -b lineage-18.1
+repo init -u https://github.com/mohammed-abdelghani/android_manifest_millet3g.git -b lineage-18.1
 repo sync -j$(nproc)
 ```
 
-لم تُنفَّذ هذه الأوامر في هذه البيئة (`repo` غير مثبتة). وبعد المزامنة، استخرج ملفات المورد عبر `device/samsung/milletwifi/extract-files.sh` وابنِ هدف `lineage_milletwifi` وفق [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building).
+لم تُنفَّذ هذه الأوامر في هذه البيئة (`repo` غير مثبتة). وبعد المزامنة، استخرج ملفات المورد عبر `device/samsung/millet3g/extract-files.sh` وابنِ هدف `lineage_millet3g` وفق [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building).
 
 ## هيكل المستودع
 
 ```
-android_manifest_milletwifi/
-├── default.xml          # الـ manifest الرئيسي: مشاريع AOSP/LineageOS + قسم milletwifi
+android_manifest_millet3g/
+├── default.xml          # الـ manifest الرئيسي: مشاريع AOSP/LineageOS + قسم millet3g
 ├── snippets/
 │   └── lineage.xml      # إضافات LineageOS: ‏CAF، التطبيقات، البنية التحتية، الأدوات
 ├── docs/                # وثائق المشروع
@@ -182,12 +182,12 @@ android_manifest_milletwifi/
 
 ## تخصيص الـ manifest
 
-أضف أو ثبّت المشاريع في `default.xml`؛ وأبقِ قسم milletwifi في النهاية. واستخدم سمات `groups=` للتحكم في المشاريع التي تُزامَن لكل متغير بناء؛ فـ `repo sync` يحترمها عبر رايات `-g` أو مجموعة الافتراضي.
+أضف أو ثبّت المشاريع في `default.xml`؛ وأبقِ قسم millet3g في النهاية. واستخدم سمات `groups=` للتحكم في المشاريع التي تُزامَن لكل متغير بناء؛ فـ `repo sync` يحترمها عبر رايات `-g` أو مجموعة الافتراضي.
 
 ## القيود المعروفة
 
 - لم تُنفَّذ `repo sync`؛ فشجرة المشاريع الكاملة كبيرة وتتطلب مساحة قرص كبيرة.
-- الجهاز البعيد `private` يستخدم SSH (`ssh://git@github.com`)؛ ومستودعات milletwifi عامة على GitHub لذا يعمل الجلب عبر HTTPS دون مفاتيح.
+- الجهاز البعيد `private` يستخدم SSH (`ssh://git@github.com`)؛ ومستودعات millet3g عامة على GitHub لذا يعمل الجلب عبر HTTPS دون مفاتيح.
 - بعض مراجعات CAF المثبتة (`lineage-18.1-caf-*`) قد تتقادم؛ فيُبلَّغ عن إخفاقات المزامنة فيها للمنبع LineageOS.
 
 ## السلامة وإخلاء المسؤولية
@@ -198,13 +198,13 @@ android_manifest_milletwifi/
 
 | الوثيقة | الوصف |
 | ------- | ----- |
-| [docs/01-architecture.md](docs/01-architecture.md) | هيكل الـ manifest: الأجهزة البعيدة والمراجعات والمجموعات ومجموعة مشاريع milletwifi |
+| [docs/01-architecture.md](docs/01-architecture.md) | هيكل الـ manifest: الأجهزة البعيدة والمراجعات والمجموعات ومجموعة مشاريع millet3g |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | كيفية المساهمة وإرسال التصحيحات |
 | [SECURITY.md](SECURITY.md) | كيفية الإبلاغ عن الثغرات الأمنية |
 
 ## المساهمة والإبلاغ الأمني
 
-تُقدَّم المساهمات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_manifest_milletwifi`). راجع [CONTRIBUTING.md](CONTRIBUTING.md) و[SECURITY.md](SECURITY.md).
+تُقدَّم المساهمات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_manifest_millet3g`). راجع [CONTRIBUTING.md](CONTRIBUTING.md) و[SECURITY.md](SECURITY.md).
 
 ## الترخيص
 
@@ -212,6 +212,6 @@ android_manifest_milletwifi/
 
 ## الاعتمادات
 
-LineageOS لبنية الـ manifest الأساسية؛ ومستودعات أجهزة milletwifi للمشاريع الخاصة بالجهاز.
+LineageOS لبنية الـ manifest الأساسية؛ ومستودعات أجهزة millet3g للمشاريع الخاصة بالجهاز.
 
 </div>
