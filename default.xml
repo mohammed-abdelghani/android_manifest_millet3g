@@ -800,5 +800,5 @@
   <!-- Add all PixelExperience repos -->
   <include name="snippets/pixel.xml" />
 
-  <include name="snippets/milletwifi.xml" />
+  <include name="snippets/millet3g.xml" />
 </manifest>
