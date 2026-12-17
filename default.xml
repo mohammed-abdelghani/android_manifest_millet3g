@@ -784,5 +784,5 @@
   <include name="snippets/eos.xml" />
 
   <repo-hooks in-project="platform/tools/repohooks" enabled-list="pre-upload" />
-  <include name="snippets/milletwifi.xml" />
+  <include name="snippets/millet3g.xml" />
 </manifest>
