@@ -29,7 +29,7 @@ The `<default>` element sets `revision="refs/heads/lineage-18.1"`, `remote="gith
 
 `default.xml` mixes AOSP projects (`remote="aosp"`), Pixel Experience Plus GitHub/GitLab repositories (`remote="github"`/`gitlab"`, `name="PixelExperience/..."`), LineageOS mirror projects left in place from the upstream manifest, and Qualcomm CAF groups. `snippets/pixel.xml` and `snippets/lineage.xml` override or extend platform paths; `snippets/millet3g.xml` adds the device set.
 
-## Milletwifi section (`snippets/millet3g.xml`)
+## Millet3g section (`snippets/millet3g.xml`)
 
 | Path | Repository | Source |
 | ---- | ---------- | ------ |
