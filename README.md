@@ -26,7 +26,7 @@ Other branches carry the other ROM manifests: `main` is the generic Android mani
 
 - Pixel Experience platform sources via the `github` and `gitlab` remotes (Pixel Experience's own repositories at `11.0`).
 - LineageOS 18.1 base projects via `snippets/lineage.xml`, matching Pixel Experience's upstream base.
-- Milletwifi device set on `pe-10` branches: device trees, kernel, and vendor repositories.
+- Millet3g device set on `pe-10` branches: device trees, kernel, and vendor repositories.
 - Hardware support dependencies (`msm8226-common`, `qcom-common`, `hardware/samsung`, `timekeep`) pinned to their `lineage-17.1` branches.
 
 See [docs/01-architecture.md](docs/01-architecture.md) for the manifest structure.
@@ -46,7 +46,7 @@ flowchart LR
 
 | Device (codename / model) | SoC | Architecture | DTS file (kernel repo) | defconfig (kernel repo) | UART / console | Storage | Build verified | Runtime verified | Hardware status |
 | ------------------------- | --- | ------------ | ---------------------- | ----------------------- | -------------- | ------- | -------------- | ---------------- | --------------- |
-| millet3g / SM-T330 (Tab 4 8.0 3G) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r00.dts` | `arch/arm/configs/aosp_millet3g_defconfig` | Not documented | eMMC | No — sync not run | No | Not tested |
+| millet3g / SM-T331 (Tab 4 8.0 3G) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r02.dts` | `arch/arm/configs/millet3g_defconfig` | Not documented | eMMC | No — sync not run | No | Not tested |
 
 ## Getting started
 
@@ -159,7 +159,7 @@ Pixel Experience for the base manifest structure and platform repositories; Line
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS (مستودع النواة) | defconfig (مستودع النواة) | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ----------------------------- | ------ | --------- | ---------------------- | ------------------------ | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| millet3g / SM-T330 (‏Tab 4 8.0 3G) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r00.dts` | `arch/arm/configs/aosp_millet3g_defconfig` | غير موثّق | eMMC | لا — المزامنة لم تُنفَّذ | لا | لم يُختبر |
+| millet3g / SM-T331 (‏Tab 4 8.0 3G) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r02.dts` | `arch/arm/configs/millet3g_defconfig` | غير موثّق | eMMC | لا — المزامنة لم تُنفَّذ | لا | لم يُختبر |
 
 ## البدء السريع
 
