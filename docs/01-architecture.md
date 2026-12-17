@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# Manifest structure — android_manifest_milletwifi
+# Manifest structure — android_manifest_millet3g
 
 <a id="english"></a>
 ## English
@@ -22,14 +22,14 @@ The `<default>` element sets `revision="refs/heads/lineage-18.1"`, `remote="gith
 
 - `<include name="snippets/pixel.xml" />` merges the Pixel Experience Plus platform overrides.
 - `<include name="snippets/lineage.xml" />` merges the LineageOS 18.1 base additions (Pixel Experience Plus builds on the LineageOS 18.1 tree).
-- `<include name="snippets/milletwifi.xml" />` merges the milletwifi device set (added by this project).
+- `<include name="snippets/millet3g.xml" />` merges the millet3g device set (added by this project).
 - `<repo-hooks in-project="platform/tools/repohooks" enabled-list="pre-upload" />` enables the upstream pre-upload hooks.
 
 ## Project groups
 
-`default.xml` mixes AOSP projects (`remote="aosp"`), Pixel Experience Plus GitHub/GitLab repositories (`remote="github"`/`gitlab"`, `name="PixelExperience/..."`), LineageOS mirror projects left in place from the upstream manifest, and Qualcomm CAF groups. `snippets/pixel.xml` and `snippets/lineage.xml` override or extend platform paths; `snippets/milletwifi.xml` adds the device set.
+`default.xml` mixes AOSP projects (`remote="aosp"`), Pixel Experience Plus GitHub/GitLab repositories (`remote="github"`/`gitlab"`, `name="PixelExperience/..."`), LineageOS mirror projects left in place from the upstream manifest, and Qualcomm CAF groups. `snippets/pixel.xml` and `snippets/lineage.xml` override or extend platform paths; `snippets/millet3g.xml` adds the device set.
 
-## Milletwifi section (`snippets/milletwifi.xml`)
+## Milletwifi section (`snippets/millet3g.xml`)
 
 | Path | Repository | Source |
 | ---- | ---------- | ------ |
@@ -37,11 +37,11 @@ The `<default>` element sets `revision="refs/heads/lineage-18.1"`, `remote="gith
 | `device/samsung/qcom-common` | `LineageOS/android_device_samsung_qcom-common` | LineageOS GitHub mirror, pinned `lineage-18.1` |
 | `hardware/samsung` | `LineageOS/android_hardware_samsung` | LineageOS GitHub mirror, pinned `lineage-18.1` |
 | `hardware/sony/timekeep` | `LineageOS/android_hardware_sony_timekeep` | LineageOS GitHub mirror, pinned `lineage-18.1` (IR/bluetooth protocol library used by the device trees) |
-| `device/samsung/milletwifi` | `android_device_samsung_milletwifi` | this project's fork, `pe-11` |
-| `device/samsung/milletwifi-common` | `android_device_samsung_milletwifi-common` | this project's fork, `pe-11` |
-| `kernel` | `android_kernel_samsung_milletwifi` | this project's fork, `pe-11` |
-| `vendor/samsung/milletwifi` | `android_vendor_samsung_milletwifi` | this project's fork, `pe-11` |
-| `vendor/samsung/milletwifi-common` | `android_vendor_samsung_milletwifi-common` | this project's fork, `pe-11` |
+| `device/samsung/millet3g` | `android_device_samsung_millet3g` | this project's fork, `pe-11` |
+| `device/samsung/millet3g-common` | `android_device_samsung_millet3g-common` | this project's fork, `pe-11` |
+| `kernel` | `android_kernel_samsung_millet3g` | this project's fork, `pe-11` |
+| `vendor/samsung/millet3g` | `android_vendor_samsung_millet3g` | this project's fork, `pe-11` |
+| `vendor/samsung/millet3g-common` | `android_vendor_samsung_millet3g-common` | this project's fork, `pe-11` |
 
 ## Sync behavior
 
@@ -49,7 +49,7 @@ The `<default>` element sets `revision="refs/heads/lineage-18.1"`, `remote="gith
 
 ## Verification performed
 
-All four XML files were parsed successfully with Python's `xml.dom.minidom`. Project counts: `default.xml` contains 725 `<project>` entries, `snippets/pixel.xml` 104, `snippets/lineage.xml` 145, and `snippets/milletwifi.xml` 9.
+All four XML files were parsed successfully with Python's `xml.dom.minidom`. Project counts: `default.xml` contains 725 `<project>` entries, `snippets/pixel.xml` 104, `snippets/lineage.xml` 145, and `snippets/millet3g.xml` 9.
 
 ---
 
@@ -76,14 +76,14 @@ All four XML files were parsed successfully with Python's `xml.dom.minidom`. Pro
 
 - `<include name="snippets/pixel.xml" />` يدمج تجاوزات منصة Pixel Experience Plus.
 - `<include name="snippets/lineage.xml" />` يدمج إضافات قاعدة LineageOS 18.1 (‏فبناء Pixel Experience Plus يقوم على شجرة LineageOS 18.1).
-- `<include name="snippets/milletwifi.xml" />` يدمج مجموعة أجهزة milletwifi (‏أضافها هذا المشروع).
+- `<include name="snippets/millet3g.xml" />` يدمج مجموعة أجهزة millet3g (‏أضافها هذا المشروع).
 - `<repo-hooks in-project="platform/tools/repohooks" enabled-list="pre-upload" />` يفعّل خطافات pre-upload المنبعية.
 
 ## مجموعات المشاريع
 
-يمزج `default.xml` مشاريع AOSP (`remote="aosp"`) ومستودعات Pixel Experience Plus على GitHub/GitLab (`remote="github"`/`gitlab"`، `name="PixelExperience/..."`) ومشاريع مرايا LineageOS المتبقية من manifest المنبع ومجموعات Qualcomm CAF. وتتجاوز `snippets/pixel.xml` و`snippets/lineage.xml` مسارات المنصة أو توسّعها؛ وتضيف `snippets/milletwifi.xml` مجموعة الأجهزة.
+يمزج `default.xml` مشاريع AOSP (`remote="aosp"`) ومستودعات Pixel Experience Plus على GitHub/GitLab (`remote="github"`/`gitlab"`، `name="PixelExperience/..."`) ومشاريع مرايا LineageOS المتبقية من manifest المنبع ومجموعات Qualcomm CAF. وتتجاوز `snippets/pixel.xml` و`snippets/lineage.xml` مسارات المنصة أو توسّعها؛ وتضيف `snippets/millet3g.xml` مجموعة الأجهزة.
 
-## قسم milletwifi (`snippets/milletwifi.xml`)
+## قسم millet3g (`snippets/millet3g.xml`)
 
 | المسار | المستودع | المصدر |
 | ------ | -------- | ------ |
@@ -91,11 +91,11 @@ All four XML files were parsed successfully with Python's `xml.dom.minidom`. Pro
 | `device/samsung/qcom-common` | `LineageOS/android_device_samsung_qcom-common` | مرآة LineageOS على GitHub، مثبتة على `lineage-18.1` |
 | `hardware/samsung` | `LineageOS/android_hardware_samsung` | مرآة LineageOS على GitHub، مثبتة على `lineage-18.1` |
 | `hardware/sony/timekeep` | `LineageOS/android_hardware_sony_timekeep` | مرآة LineageOS على GitHub، مثبتة على `lineage-18.1` (‏مكتبة بروتوكول IR/بلوتوث تستخدمها أشجار الأجهزة) |
-| `device/samsung/milletwifi` | `android_device_samsung_milletwifi` | فرع هذا المشروع، `pe-11` |
-| `device/samsung/milletwifi-common` | `android_device_samsung_milletwifi-common` | فرع هذا المشروع، `pe-11` |
-| `kernel` | `android_kernel_samsung_milletwifi` | فرع هذا المشروع، `pe-11` |
-| `vendor/samsung/milletwifi` | `android_vendor_samsung_milletwifi` | فرع هذا المشروع، `pe-11` |
-| `vendor/samsung/milletwifi-common` | `android_vendor_samsung_milletwifi-common` | فرع هذا المشروع، `pe-11` |
+| `device/samsung/millet3g` | `android_device_samsung_millet3g` | فرع هذا المشروع، `pe-11` |
+| `device/samsung/millet3g-common` | `android_device_samsung_millet3g-common` | فرع هذا المشروع، `pe-11` |
+| `kernel` | `android_kernel_samsung_millet3g` | فرع هذا المشروع، `pe-11` |
+| `vendor/samsung/millet3g` | `android_vendor_samsung_millet3g` | فرع هذا المشروع، `pe-11` |
+| `vendor/samsung/millet3g-common` | `android_vendor_samsung_millet3g-common` | فرع هذا المشروع، `pe-11` |
 
 ## سلوك المزامنة
 
@@ -103,6 +103,6 @@ All four XML files were parsed successfully with Python's `xml.dom.minidom`. Pro
 
 ## التحقق المنفَّذ
 
-حُلّت ملفات XML الأربعة بنجاح عبر `xml.dom.minidom` في Python. أعداد المشاريع: يحتوي `default.xml` على 725 مدخل `<project>`، و`snippets/pixel.xml` على 104، و`snippets/lineage.xml` على 145، و`snippets/milletwifi.xml` على 9.
+حُلّت ملفات XML الأربعة بنجاح عبر `xml.dom.minidom` في Python. أعداد المشاريع: يحتوي `default.xml` على 725 مدخل `<project>`، و`snippets/pixel.xml` على 104، و`snippets/lineage.xml` على 145، و`snippets/millet3g.xml` على 9.
 
 </div>

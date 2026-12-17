@@ -849,5 +849,5 @@
   <include name="snippets/pixel-extras.xml" />
   <include name="snippets/pixel-caf.xml" />
 
-  <include name="snippets/milletwifi.xml" />
+  <include name="snippets/millet3g.xml" />
 </manifest>
