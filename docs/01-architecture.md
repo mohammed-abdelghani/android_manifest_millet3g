@@ -24,7 +24,7 @@ The `<default>` element sets `revision="refs/heads/lineage-18.1"`, `remote="gith
 
 `default.xml` mixes AOSP projects (`remote="aosp"`), LineageOS GitHub mirrors (`name="LineageOS/..."` or `device/lineage/...`), and Qualcomm CAF groups (`groups="qcom*"`, revisions like `lineage-18.1-caf-msm8953`). `snippets/lineage.xml` adds LineageOS apps, CAF hardware, infrastructure (`lineage/*` on `revision="main"`), and tools.
 
-## Milletwifi section
+## Millet3g section
 
 The last block of `default.xml` pulls the device set:
 
