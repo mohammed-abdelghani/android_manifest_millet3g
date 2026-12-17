@@ -5,31 +5,24 @@
 <a id="english"></a>
 ## English
 
+This document describes the generic `main`-branch manifest. The `evox-10` branch carries the Evolution X-specific manifest instead.
+
 ## Remotes (`default.xml`)
 
-| Remote | Fetch URL | Review | Pinned revision |
-| ------ | --------- | ------ | --------------- |
-| `github` | `..` (relative to this repository) | `review.lineageos.org` | `refs/heads/lineage-17.1` (default) |
-| `private` | `ssh://git@github.com` | — | default branch |
-| `aosp` | `https://android.googlesource.com` | `android-review.googlesource.com` | `refs/tags/android-10.0.0_r41` |
-| `evox` | `https://github.com/` | — | `refs/heads/11.0` |
-| `evox` | `https://gitlab.com/` | — | `refs/heads/11.0` |
-| `los` | `https://github.com/` | — | per-project (`refs/heads/lineage-17.1`) |
+| Remote | Fetch URL | Purpose |
+| ------ | --------- | ------- |
+| `aosp-manifest` | `https://android.googlesource.com/platform/manifest` | AOSP platform manifest, included at `refs/heads/android11-release` |
+| `github` | `https://github.com/` | Default remote for all projects |
+| `device-mirrors` | `https://github.com/` | Hardware-support dependencies hosted on LineageOS mirrors |
 
-The `<default>` element sets `revision="refs/heads/lineage-17.1"`, `remote="github"`, `sync-c="true"`, `sync-j="4"` — this mirrors the upstream Evolution X manifest convention. The relative `github` fetch (`..`) resolves against this repository's own URL, so project names without an org prefix map to `github.com/mohammed-abdelghani/`.
+The `<default>` element sets `revision="refs/heads/main"`, `remote="github"`, `sync-c="true"`, `sync-j="4"` — device projects without an explicit revision resolve to their `main` branch.
 
-## Includes and hooks
+## Includes
 
-- `<include name="snippets/evox.xml" />` merges the Evolution X platform overrides.
-- `<include name="snippets/lineage.xml" />` merges the LineageOS 18.1 base additions (Evolution X builds on the LineageOS 18.1 tree).
-- `<include name="snippets/millet3g.xml" />` merges the millet3g device set (added by this project).
-- `<repo-hooks in-project="platform/tools/repohooks" enabled-list="pre-upload" />` enables the upstream pre-upload hooks.
+- `<include name="default.xml" remote="aosp-manifest" revision="refs/heads/android11-release" />` merges the AOSP platform sources.
+- `<include name="snippets/millet3g.xml" />` merges the millet3g device set.
 
-## Project groups
-
-`default.xml` mixes AOSP projects (`remote="aosp"`), Evolution X GitHub/GitLab repositories (`remote="github"`/`evox"`, `name="Evolution-X/..."`), LineageOS mirror projects left in place from the upstream manifest, and Qualcomm CAF groups. `snippets/evox.xml` and `snippets/lineage.xml` override or extend platform paths; `snippets/millet3g.xml` adds the device set.
-
-## millet3g section (`snippets/millet3g.xml`)
+## Hardware dependencies (inlined in `default.xml`)
 
 | Path | Repository | Source |
 | ---- | ---------- | ------ |
@@ -37,19 +30,24 @@ The `<default>` element sets `revision="refs/heads/lineage-17.1"`, `remote="gith
 | `device/samsung/qcom-common` | `LineageOS/android_device_samsung_qcom-common` | LineageOS GitHub mirror, pinned `lineage-17.1` |
 | `hardware/samsung` | `LineageOS/android_hardware_samsung` | LineageOS GitHub mirror, pinned `lineage-17.1` |
 | `hardware/sony/timekeep` | `LineageOS/android_hardware_sony_timekeep` | LineageOS GitHub mirror, pinned `lineage-17.1` (IR/bluetooth protocol library used by the device trees) |
-| `device/samsung/millet3g` | `android_device_samsung_millet3g` | this project's fork, `evox-10` |
-| `device/samsung/millet3g-common` | `android_device_samsung_millet3g-common` | this project's fork, `evox-10` |
-| `kernel` | `android_kernel_samsung_millet3g` | this project's fork, `evox-10` |
-| `vendor/samsung/millet3g` | `android_vendor_samsung_millet3g` | this project's fork, `evox-10` |
-| `vendor/samsung/millet3g-common` | `android_vendor_samsung_millet3g-common` | this project's fork, `evox-10` |
+
+## millet3g section (`snippets/millet3g.xml`)
+
+| Path | Repository | Source |
+| ---- | ---------- | ------ |
+| `device/samsung/millet3g` | `mohammed-abdelghani/android_device_samsung_millet3g` | this project's fork, `main` |
+| `device/samsung/millet3g-common` | `mohammed-abdelghani/android_device_samsung_millet3g-common` | this project's fork, `main` |
+| `kernel` | `mohammed-abdelghani/android_kernel_samsung_millet3g` | this project's fork, `main` |
+| `vendor/samsung/millet3g` | `mohammed-abdelghani/android_vendor_samsung_millet3g` | this project's fork, `main` |
+| `vendor/samsung/millet3g-common` | `mohammed-abdelghani/android_vendor_samsung_millet3g-common` | this project's fork, `main` |
 
 ## Sync behavior
 
-`repo init -u <this repo> -b evox-10` checks out every project at the manifest's resolved revisions; `repo sync -j4` (per `sync-j`) fetches them. Projects with `clone-depth="1"` are shallow clones. `copyfile`/`linkfile` elements inside `<project>` create top-level links such as `build/envsetup.sh`.
+`repo init -u <this repo> -b main` checks out every project at the manifest's resolved revisions; `repo sync -j4` (per `sync-j`) fetches them. Device projects track their `main` branches.
 
 ## Verification performed
 
-All four XML files were parsed successfully with Python's `xml.dom.minidom`. Project counts: `default.xml` contains 725 `<project>` entries, `snippets/evox.xml` 104, `snippets/lineage.xml` 145, and `snippets/millet3g.xml` 9.
+All XML files were parsed successfully with `python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse(...)'`. `repo init`/`repo sync` and any build were not executed on the documentation machine.
 
 ---
 
@@ -59,31 +57,24 @@ All four XML files were parsed successfully with Python's `xml.dom.minidom`. Pro
 
 ## العربية
 
+تصف هذه الوثيقة الـ manifest العام على فرع `main`. أما فرع `evox-10` فيحمل الـ manifest الخاص بـ Evolution X.
+
 ## الأجهزة البعيدة (`default.xml`)
 
-| الجهاز البعيد | رابط الجلب | المراجعة المثبتة |
-| ------------- | ---------- | --------------- |
-| `github` | `..` (‏نسبي إلى هذا المستودع) | `refs/heads/lineage-17.1` (‏افتراضي) |
-| `private` | `ssh://git@github.com` | الفرع الافتراضي |
-| `aosp` | `https://android.googlesource.com` | `refs/tags/android-10.0.0_r41` |
-| `evox` | `https://github.com/` | `refs/heads/11.0` |
-| `evox` | `https://gitlab.com/` | `refs/heads/11.0` |
-| `los` | `https://github.com/` | لكل مشروع (`refs/heads/lineage-17.1`) |
+| الجهاز البعيد | عنوان الجلب | الغرض |
+| ------------- | ----------- | ----- |
+| `aosp-manifest` | `https://android.googlesource.com/platform/manifest` | ‏manifest منصة AOSP، مُضمَّن عند `refs/heads/android11-release` |
+| `github` | `https://github.com/` | الجهاز الافتراضي لجميع المشاريع |
+| `device-mirrors` | `https://github.com/` | تبعيات دعم العتاد المستضافة على مرايا LineageOS |
 
-يضبط عنصر `<default>` القيم `revision="refs/heads/lineage-17.1"` و`remote="github"` و`sync-c="true"` و`sync-j="4"` — وهذا يعكس اصطلاح manifest الخاص بـ Evolution X في المنبع. ويُحَل جلب `github` النسبي (`..`) بالنسبة إلى رابط هذا المستودع نفسه، لذا تُحَل أسماء المشاريع بلا بادئة org إلى `github.com/mohammed-abdelghani/`.
+يضبط عنصر `<default>` القيمة `revision="refs/heads/main"` و`remote="github"` و`sync-c="true"` و`sync-j="4"` — فتُحلّ مشاريع الجهاز بلا مراجعة صريحة إلى فرع `main` الخاص بها.
 
-## التضمينات والخطافات
+## التضمينات
 
-- `<include name="snippets/evox.xml" />` يدمج تجاوزات منصة Evolution X.
-- `<include name="snippets/lineage.xml" />` يدمج إضافات قاعدة LineageOS 18.1 (‏فبناء Evolution X يقوم على شجرة LineageOS 18.1).
-- `<include name="snippets/millet3g.xml" />` يدمج مجموعة أجهزة millet3g (‏أضافها هذا المشروع).
-- `<repo-hooks in-project="platform/tools/repohooks" enabled-list="pre-upload" />` يفعّل خطافات pre-upload المنبعية.
+- `<include name="default.xml" remote="aosp-manifest" revision="refs/heads/android11-release" />` يدمج مصادر منصة AOSP.
+- `<include name="snippets/millet3g.xml" />` يدمج مجموعة أجهزة millet3g.
 
-## مجموعات المشاريع
-
-يمزج `default.xml` مشاريع AOSP (`remote="aosp"`) ومستودعات Evolution X على GitHub/GitLab (`remote="github"`/`evox"`، `name="Evolution-X/..."`) ومشاريع مرايا LineageOS المتبقية من manifest المنبع ومجموعات Qualcomm CAF. وتتجاوز `snippets/evox.xml` و`snippets/lineage.xml` مسارات المنصة أو توسّعها؛ وتضيف `snippets/millet3g.xml` مجموعة الأجهزة.
-
-## قسم millet3g (`snippets/millet3g.xml`)
+## تبعيات العتاد (مضمّنة في `default.xml`)
 
 | المسار | المستودع | المصدر |
 | ------ | -------- | ------ |
@@ -91,18 +82,23 @@ All four XML files were parsed successfully with Python's `xml.dom.minidom`. Pro
 | `device/samsung/qcom-common` | `LineageOS/android_device_samsung_qcom-common` | مرآة LineageOS على GitHub، مثبتة على `lineage-17.1` |
 | `hardware/samsung` | `LineageOS/android_hardware_samsung` | مرآة LineageOS على GitHub، مثبتة على `lineage-17.1` |
 | `hardware/sony/timekeep` | `LineageOS/android_hardware_sony_timekeep` | مرآة LineageOS على GitHub، مثبتة على `lineage-17.1` (‏مكتبة بروتوكول IR/بلوتوث تستخدمها أشجار الأجهزة) |
-| `device/samsung/millet3g` | `android_device_samsung_millet3g` | فرع هذا المشروع، `evox-10` |
-| `device/samsung/millet3g-common` | `android_device_samsung_millet3g-common` | فرع هذا المشروع، `evox-10` |
-| `kernel` | `android_kernel_samsung_millet3g` | فرع هذا المشروع، `evox-10` |
-| `vendor/samsung/millet3g` | `android_vendor_samsung_millet3g` | فرع هذا المشروع، `evox-10` |
-| `vendor/samsung/millet3g-common` | `android_vendor_samsung_millet3g-common` | فرع هذا المشروع، `evox-10` |
+
+## قسم millet3g ‏(`snippets/millet3g.xml`)
+
+| المسار | المستودع | المصدر |
+| ------ | -------- | ------ |
+| `device/samsung/millet3g` | `mohammed-abdelghani/android_device_samsung_millet3g` | فرع هذا المشروع، `main` |
+| `device/samsung/millet3g-common` | `mohammed-abdelghani/android_device_samsung_millet3g-common` | فرع هذا المشروع، `main` |
+| `kernel` | `mohammed-abdelghani/android_kernel_samsung_millet3g` | فرع هذا المشروع، `main` |
+| `vendor/samsung/millet3g` | `mohammed-abdelghani/android_vendor_samsung_millet3g` | فرع هذا المشروع، `main` |
+| `vendor/samsung/millet3g-common` | `mohammed-abdelghani/android_vendor_samsung_millet3g-common` | فرع هذا المشروع، `main` |
 
 ## سلوك المزامنة
 
-`repo init -u <this repo> -b evox-10` يهيّئ كل مشروع عند المراجعات المحلولة في الـ manifest؛ و`repo sync -j4` (‏وفق `sync-j`) يجلبها. المشاريع ذات `clone-depth="1"` استنساخ سطحي. وعناصر `copyfile`/`linkfile` داخل `<project>` تنشئ روابط على المستوى الأعلى مثل `build/envsetup.sh`.
+`repo init -u <هذا المستودع> -b main` يخرج كل مشروع عند المراجعات المحلولة في الـ manifest؛ ويجلبها `repo sync -j4` (‏وفق `sync-j`). وتتتبع مشاريع الجهاز فروع `main` الخاصة بها.
 
 ## التحقق المنفَّذ
 
-حُلّت ملفات XML الأربعة بنجاح عبر `xml.dom.minidom` في Python. أعداد المشاريع: يحتوي `default.xml` على 725 مدخل `<project>`، و`snippets/evox.xml` على 104، و`snippets/lineage.xml` على 145، و`snippets/millet3g.xml` على 9.
+حُلّلت جميع ملفات XML بنجاح عبر `python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse(...)'`. لم يُنفَّذ `repo init`/`repo sync` ولا أي بناء على جهاز التوثيق.
 
 </div>
