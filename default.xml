@@ -805,5 +805,5 @@
   <include name="remove.xml" />
   <include name="arrow.xml" />
 
-  <include name="snippets/milletwifi.xml" />
+  <include name="snippets/millet3g.xml" />
 </manifest>
