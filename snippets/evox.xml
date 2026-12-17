@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
 
-  <!-- Evolution X platform overrides (reconstructed for the milletwifi port).
+  <!-- Evolution X platform overrides (reconstructed for the millet3g port).
        Upstream Evolution-X no longer publishes Android 11/10 manifest branches;
        project revisions track the remote defaults and may need adjustment. -->
 
