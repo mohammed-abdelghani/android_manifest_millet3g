@@ -29,7 +29,7 @@ The `<default>` element sets `revision="refs/heads/lineage-18.1"`, `remote="gith
 
 `default.xml` mixes AOSP projects (`remote="aosp"`), crDroid GitHub/GitLab repositories (`remote="crdroid"`/`crdroid-gitlab"`, `name="crdroidandroid/..."`), LineageOS mirror projects left in place from the upstream manifest, and Qualcomm CAF groups. `snippets/crdroid.xml` and `snippets/lineage.xml` override or extend platform paths; `snippets/millet3g.xml` adds the device set.
 
-## Milletwifi section (`snippets/millet3g.xml`)
+## Millet3g section (`snippets/millet3g.xml`)
 
 | Path | Repository | Source |
 | ---- | ---------- | ------ |
